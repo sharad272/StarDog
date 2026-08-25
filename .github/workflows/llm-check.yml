@@ -1,0 +1,22 @@
+# Pings Groq with the GROQ_API_KEY repository secret.
+# Add the secret first: Settings → Secrets and variables → Actions → GROQ_API_KEY
+# Then run this workflow: Actions → LLM check → Run workflow
+name: LLM check
+
+on:
+  workflow_dispatch:
+
+jobs:
+  groq:
+    runs-on: ubuntu-latest
+    env:
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Talk to Groq using the GitHub secret
+        run: python scripts/check_llm.py

@@ -28,7 +28,9 @@ class LLMNotConfiguredError(RuntimeError):
 
 def get_client() -> OpenAI:
     global _client
+    config.reload_env()
     if not config.LLM_API_KEY:
+        _client = None
         raise LLMNotConfiguredError(
             "No LLM API key is configured. Create a free key at "
             "https://console.groq.com/keys and add it to your .env file as "

@@ -83,8 +83,35 @@ only need Python** to run the app day-to-day (Node.js is only required if you
 want to modify the frontend source and rebuild it).
 
 Before starting the backend for the first time, get a free Groq API key at
-https://console.groq.com/keys (no credit card needed) and set it in your
-`.env` file:
+https://console.groq.com/keys (no credit card needed). Store it locally **and**
+on GitHub (see below). Do not commit `.env`.
+
+### Store the Groq API key on GitHub
+
+This is the place GitHub uses to talk to the open-source LLM. The name must be
+exactly `GROQ_API_KEY` so `config.py` can read it.
+
+1. Open the repo: https://github.com/sharad272/StarDog
+2. Go to **Settings → Secrets and variables → Actions**
+   (direct link: https://github.com/sharad272/StarDog/settings/secrets/actions)
+3. Click **New repository secret**
+4. **Name:** `GROQ_API_KEY`
+5. **Secret:** paste the same `gsk_...` value from your local `.env`
+6. Click **Add secret**
+
+That does **not** change `git clone`. A laptop still needs a local `.env`. The
+secret is injected only when GitHub runs the app (Actions, or Codespaces).
+
+**Confirm GitHub can reach Groq:** after pushing this repo, open **Actions →
+LLM check → Run workflow**. The job sets `GROQ_API_KEY` from the secret and
+calls Groq.
+
+**Optional — run the web app inside GitHub:** add the **same** secret under
+**Settings → Secrets and variables → Codespaces**, then **Code → Codespaces →
+Create codespace**. Codespaces injects `GROQ_API_KEY` as an environment
+variable, so the AI Assistant works without a `.env` file.
+
+Local `.env` (laptop / demo machine):
 ```
 GROQ_API_KEY=gsk_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 ```

@@ -57,6 +57,7 @@ def health():
 
 @app.get("/api/status")
 def status():
+    config.reload_env()
     stardog_connected = True
     stardog_error = None
     try:
