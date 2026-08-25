@@ -48,9 +48,24 @@ CODE_FENCE_RE = re.compile(r"```(?:sparql|SPARQL)?\s*(.*?)```", re.DOTALL)
 
 
 def _extract_sparql(raw_text: str) -> str:
+    """Extract SPARQL from LLM response, handling markdown fences or raw queries."""
     match = CODE_FENCE_RE.search(raw_text)
     if match:
         return match.group(1).strip()
+    
+    # If no fence found, look for PREFIX line and extract from there
+    lines = raw_text.strip().split("\n")
+    prefix_idx = None
+    for i, line in enumerate(lines):
+        if line.strip().upper().startswith("PREFIX"):
+            prefix_idx = i
+            break
+    
+    if prefix_idx is not None:
+        # Extract from PREFIX to end, removing any trailing explanation
+        query_lines = lines[prefix_idx:]
+        return "\n".join(query_lines).strip()
+    
     return raw_text.strip()
 
 
@@ -81,7 +96,7 @@ def generate_sparql(question: str, previous_error: Optional[str] = None, previou
                 ),
             }
         )
-    raw = _chat(messages, temperature=0.0, max_tokens=500)
+    raw = _chat(messages, temperature=0.0, max_tokens=1000)
     return _extract_sparql(raw)
 
 

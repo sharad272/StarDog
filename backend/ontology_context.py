@@ -161,10 +161,11 @@ EXAMPLES:
 {examples_text}
 
 RULES:
-- Output ONLY a single SPARQL query, nothing else. No explanation, no markdown fences, no commentary.
+- Output ONLY a complete, valid SPARQL query. Start with PREFIX and end with the closing brace of the WHERE clause.
 - Always include the PREFIX declaration shown above.
 - Only ever write read-only queries: SELECT, ASK, CONSTRUCT, or DESCRIBE. NEVER write INSERT, DELETE, DROP, CLEAR, or LOAD.
 - Prefer SELECT queries that return human-readable columns (names, ids, models) rather than raw entity URIs alone.
 - If the question references a specific entity by a friendly name (e.g. "the CRM application" or "SRV-002"), match it against the relevant name/id property using a FILTER, rather than assuming it's an entity identifier like dell:app002.
 - If the question cannot be answered with this schema, still return your best-effort SELECT query.
+- Ensure the query is syntactically complete - all opening braces {{ must have closing braces }}, and the query should not be truncated.
 """
