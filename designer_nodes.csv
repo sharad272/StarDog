@@ -1,0 +1,22 @@
+id,type,label,status
+SRV-001,Server,Dell PowerEdge R740,active
+SRV-002,Server,Dell PowerEdge R640,active
+SRV-003,Server,Dell PowerEdge R7525,maintenance
+SRV-004,Server,Dell PowerEdge C6520,active
+Enterprise Resource Planning,Application,Enterprise Resource Planning,active
+Customer Relationship Management,Application,Customer Relationship Management,active
+Inventory Management System,Application,Inventory Management System,active
+Human Resources Portal,Application,Human Resources Portal,active
+Financial Reporting System,Application,Financial Reporting System,active
+John Smith,Owner,John Smith,active
+Sarah Johnson,Owner,Sarah Johnson,active
+Michael Brown,Owner,Michael Brown,active
+Emily Davis,Owner,Emily Davis,active
+ERP_Database,Database,ERP_Database,active
+CRM_Database,Database,CRM_Database,active
+Inventory_DB,Database,Inventory_DB,active
+HR_Database,Database,HR_Database,active
+Finance_DB,Database,Finance_DB,active
+Production Network,Network,Production Network,active
+Development Network,Network,Development Network,active
+Backup Network,Network,Backup Network,active

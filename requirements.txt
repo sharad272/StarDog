@@ -1,0 +1,20 @@
+# StarDog Python client
+pystardog[cloud]
+
+# Graph visualization
+networkx
+matplotlib
+pyvis
+
+# Additional utilities
+python-dotenv==1.0.0
+requests>=2.32.5
+
+# Web application (UI backend)
+fastapi>=0.100.0
+uvicorn[standard]>=0.34.0
+
+# Open-source LLM client (OpenAI-compatible API; used against Groq by default,
+# https://api.groq.com/openai/v1 - also works with Hugging Face Inference
+# Providers, Ollama, or any other OpenAI-compatible endpoint)
+openai>=1.70.0

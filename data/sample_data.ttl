@@ -1,0 +1,145 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dell: <http://example.org/dell-assets#> .
+
+# Dell Servers
+dell:server001 a dell:DellServer ;
+    dell:serverId "SRV-001" ;
+    dell:serverModel "Dell PowerEdge R740" ;
+    dell:status "active" .
+
+dell:server002 a dell:DellServer ;
+    dell:serverId "SRV-002" ;
+    dell:serverModel "Dell PowerEdge R640" ;
+    dell:status "active" .
+
+dell:server003 a dell:DellServer ;
+    dell:serverId "SRV-003" ;
+    dell:serverModel "Dell PowerEdge R7525" ;
+    dell:status "maintenance" .
+
+dell:server004 a dell:DellServer ;
+    dell:serverId "SRV-004" ;
+    dell:serverModel "Dell PowerEdge C6520" ;
+    dell:status "active" .
+
+# Dell Applications
+dell:app001 a dell:DellApplication ;
+    dell:applicationName "Enterprise Resource Planning" ;
+    dell:applicationVersion "12.5" ;
+    dell:status "active" .
+
+dell:app002 a dell:DellApplication ;
+    dell:applicationName "Customer Relationship Management" ;
+    dell:applicationVersion "8.2" ;
+    dell:status "active" .
+
+dell:app003 a dell:DellApplication ;
+    dell:applicationName "Inventory Management System" ;
+    dell:applicationVersion "3.1" ;
+    dell:status "active" .
+
+dell:app004 a dell:DellApplication ;
+    dell:applicationName "Human Resources Portal" ;
+    dell:applicationVersion "5.0" ;
+    dell:status "active" .
+
+dell:app005 a dell:DellApplication ;
+    dell:applicationName "Financial Reporting System" ;
+    dell:applicationVersion "2.8" ;
+    dell:status "active" .
+
+# Owners
+dell:owner001 a dell:Owner ;
+    dell:ownerName "John Smith" ;
+    dell:ownerDepartment "IT Operations" .
+
+dell:owner002 a dell:Owner ;
+    dell:ownerName "Sarah Johnson" ;
+    dell:ownerDepartment "Finance" .
+
+dell:owner003 a dell:Owner ;
+    dell:ownerName "Michael Brown" ;
+    dell:ownerDepartment "Human Resources" .
+
+dell:owner004 a dell:Owner ;
+    dell:ownerName "Emily Davis" ;
+    dell:ownerDepartment "Sales" .
+
+# Dell Databases
+dell:db001 a dell:DellDatabase ;
+    dell:databaseName "ERP_Database" ;
+    dell:databaseType "Oracle" ;
+    dell:status "active" .
+
+dell:db002 a dell:DellDatabase ;
+    dell:databaseName "CRM_Database" ;
+    dell:databaseType "MySQL" ;
+    dell:status "active" .
+
+dell:db003 a dell:DellDatabase ;
+    dell:databaseName "Inventory_DB" ;
+    dell:databaseType "PostgreSQL" ;
+    dell:status "active" .
+
+dell:db004 a dell:DellDatabase ;
+    dell:databaseName "HR_Database" ;
+    dell:databaseType "SQL Server" ;
+    dell:status "active" .
+
+dell:db005 a dell:DellDatabase ;
+    dell:databaseName "Finance_DB" ;
+    dell:databaseType "Oracle" ;
+    dell:status "active" .
+
+# Dell Networks
+dell:network001 a dell:DellNetwork ;
+    dell:networkName "Production Network" ;
+    dell:networkSubnet "10.0.1.0/24" ;
+    dell:status "active" .
+
+dell:network002 a dell:DellNetwork ;
+    dell:networkName "Development Network" ;
+    dell:networkSubnet "10.0.2.0/24" ;
+    dell:status "active" .
+
+dell:network003 a dell:DellNetwork ;
+    dell:networkName "Backup Network" ;
+    dell:networkSubnet "10.0.3.0/24" ;
+    dell:status "active" .
+
+# Relationships
+# Owner → owns → Dell Application
+dell:owner001 dell:owns dell:app001 .
+dell:owner001 dell:owns dell:app003 .
+dell:owner002 dell:owns dell:app005 .
+dell:owner003 dell:owns dell:app004 .
+dell:owner004 dell:owns dell:app002 .
+
+# Dell Application → runsOn → Dell Server
+dell:app001 dell:runsOn dell:server001 .
+dell:app002 dell:runsOn dell:server002 .
+dell:app003 dell:runsOn dell:server001 .
+dell:app004 dell:runsOn dell:server003 .
+dell:app005 dell:runsOn dell:server002 .
+
+# Dell Application → uses → Dell Database
+dell:app001 dell:uses dell:db001 .
+dell:app002 dell:uses dell:db002 .
+dell:app003 dell:uses dell:db003 .
+dell:app004 dell:uses dell:db004 .
+dell:app005 dell:uses dell:db005 .
+
+# Dell Server → connectedTo → Dell Network
+dell:server001 dell:connectedTo dell:network001 .
+dell:server002 dell:connectedTo dell:network001 .
+dell:server003 dell:connectedTo dell:network002 .
+dell:server004 dell:connectedTo dell:network003 .
+
+# Dell Database → hostedOn → Dell Server
+dell:db001 dell:hostedOn dell:server001 .
+dell:db002 dell:hostedOn dell:server002 .
+dell:db003 dell:hostedOn dell:server001 .
+dell:db004 dell:hostedOn dell:server003 .
+dell:db005 dell:hostedOn dell:server002 .

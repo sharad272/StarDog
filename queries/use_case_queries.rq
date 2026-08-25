@@ -1,0 +1,188 @@
+# SPARQL Queries for Dell IT Asset Management Business Use Cases
+# Prefix declarations
+PREFIX dell: <http://example.org/dell-assets#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+# ============================================
+# Use Case 1: Which applications are running on a Dell server?
+# ============================================
+PREFIX dell: <http://example.org/dell-assets#>
+
+SELECT ?application ?applicationName ?server ?serverId ?serverModel
+WHERE {
+    ?application a dell:DellApplication ;
+                dell:applicationName ?applicationName ;
+                dell:runsOn ?server .
+    
+    ?server a dell:DellServer ;
+            dell:serverId ?serverId ;
+            dell:serverModel ?serverModel .
+    
+    FILTER(?server = dell:server001)  # Change server ID as needed
+}
+ORDER BY ?applicationName
+
+# ============================================
+# Use Case 2: Who owns a specific Dell asset?
+# ============================================
+PREFIX dell: <http://example.org/dell-assets#>
+
+SELECT ?owner ?ownerName ?department ?asset ?assetName
+WHERE {
+    ?owner a dell:Owner ;
+           dell:ownerName ?ownerName ;
+           dell:ownerDepartment ?department ;
+           dell:owns ?asset .
+    
+    ?asset dell:applicationName ?assetName .
+    
+    FILTER(?asset = dell:app001)  # Change asset ID as needed
+}
+
+# ============================================
+# Use Case 3: Which databases are hosted on Dell servers?
+# ============================================
+PREFIX dell: <http://example.org/dell-assets#>
+
+SELECT ?database ?databaseName ?databaseType ?server ?serverId ?serverModel
+WHERE {
+    ?database a dell:DellDatabase ;
+              dell:databaseName ?databaseName ;
+              dell:databaseType ?databaseType ;
+              dell:hostedOn ?server .
+    
+    ?server a dell:DellServer ;
+            dell:serverId ?serverId ;
+            dell:serverModel ?serverModel .
+}
+ORDER BY ?serverId, ?databaseName
+
+# ============================================
+# Use Case 4: What applications are impacted if a Dell server fails?
+# ============================================
+PREFIX dell: <http://example.org/dell-assets#>
+
+SELECT ?application ?applicationName ?server ?serverId ?impactedDatabase ?databaseName
+WHERE {
+    ?application a dell:DellApplication ;
+                dell:applicationName ?applicationName ;
+                dell:runsOn ?server .
+    
+    ?server a dell:DellServer ;
+            dell:serverId ?serverId .
+    
+    FILTER(?server = dell:server001)  # Change server ID as needed
+    
+    # Also find databases that would be impacted
+    OPTIONAL {
+        ?application dell:uses ?impactedDatabase .
+        ?impactedDatabase dell:databaseName ?databaseName .
+    }
+}
+ORDER BY ?applicationName
+
+# ============================================
+# Use Case 5: Which Dell assets are connected to a specific network?
+# ============================================
+PREFIX dell: <http://example.org/dell-assets#>
+
+SELECT ?server ?serverId ?serverModel ?network ?networkName ?subnet ?application ?appName
+WHERE {
+    ?server a dell:DellServer ;
+            dell:serverId ?serverId ;
+            dell:serverModel ?serverModel ;
+            dell:connectedTo ?network .
+    
+    ?network a dell:DellNetwork ;
+             dell:networkName ?networkName ;
+             dell:networkSubnet ?subnet .
+    
+    FILTER(?network = dell:network001)  # Change network ID as needed
+    
+    # Find applications running on these servers
+    OPTIONAL {
+        ?application dell:runsOn ?server .
+        ?application dell:applicationName ?appName .
+    }
+}
+ORDER BY ?serverId
+
+# ============================================
+# Additional Query: Complete asset inventory
+# ============================================
+PREFIX dell: <http://example.org/dell-assets#>
+
+SELECT ?assetType ?assetId ?name ?status
+WHERE {
+    {
+        ?asset a dell:DellServer .
+        BIND("Server" AS ?assetType)
+        ?asset dell:serverId ?assetId .
+        OPTIONAL { ?asset dell:serverModel ?name }
+    } UNION {
+        ?asset a dell:DellApplication .
+        BIND("Application" AS ?assetType)
+        ?asset dell:applicationName ?name .
+        BIND(?name AS ?assetId)
+    } UNION {
+        ?asset a dell:DellDatabase .
+        BIND("Database" AS ?assetType)
+        ?asset dell:databaseName ?name .
+        BIND(?name AS ?assetId)
+    } UNION {
+        ?asset a dell:DellNetwork .
+        BIND("Network" AS ?assetType)
+        ?asset dell:networkName ?name .
+        BIND(?name AS ?assetId)
+    }
+    
+    OPTIONAL { ?asset dell:status ?status }
+}
+ORDER BY ?assetType, ?assetId
+
+# ============================================
+# Additional Query: Asset relationship graph
+# ============================================
+PREFIX dell: <http://example.org/dell-assets#>
+
+SELECT ?source ?sourceType ?relationship ?target ?targetType
+WHERE {
+    {
+        ?source dell:owns ?target .
+        BIND("owns" AS ?relationship)
+        ?source a dell:Owner .
+        ?target a dell:DellApplication .
+        BIND("Owner" AS ?sourceType)
+        BIND("Application" AS ?targetType)
+    } UNION {
+        ?source dell:runsOn ?target .
+        BIND("runsOn" AS ?relationship)
+        ?source a dell:DellApplication .
+        ?target a dell:DellServer .
+        BIND("Application" AS ?sourceType)
+        BIND("Server" AS ?targetType)
+    } UNION {
+        ?source dell:uses ?target .
+        BIND("uses" AS ?relationship)
+        ?source a dell:DellApplication .
+        ?target a dell:DellDatabase .
+        BIND("Application" AS ?sourceType)
+        BIND("Database" AS ?targetType)
+    } UNION {
+        ?source dell:connectedTo ?target .
+        BIND("connectedTo" AS ?relationship)
+        ?source a dell:DellServer .
+        ?target a dell:DellNetwork .
+        BIND("Server" AS ?sourceType)
+        BIND("Network" AS ?targetType)
+    } UNION {
+        ?source dell:hostedOn ?target .
+        BIND("hostedOn" AS ?relationship)
+        ?source a dell:DellDatabase .
+        ?target a dell:DellServer .
+        BIND("Database" AS ?sourceType)
+        BIND("Server" AS ?targetType)
+    }
+}
+ORDER BY ?sourceType, ?relationship

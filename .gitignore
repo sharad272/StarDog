@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+# NOTE: top-level lib/ is NOT ignored here - it holds vendored assets used by
+# scripts/visualize_graph.py's standalone pyvis HTML output. Only ignore a
+# venv's nested lib directory if you use one, e.g. venv/lib/.
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Node / frontend build tooling (the React app lives in frontend/).
+# frontend/dist is intentionally NOT ignored - it's the pre-built static app
+# so the project can run on a machine with only Python installed (no Node.js
+# required just to run it; Node is only needed to rebuild the frontend).
+frontend/node_modules/
+frontend/.vite/
+
+# Project specific
+*.log
+.env

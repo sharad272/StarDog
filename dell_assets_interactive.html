@@ -1,0 +1,127 @@
+<html>
+    <head>
+        <meta charset="utf-8">
+        
+            <script src="lib/bindings/utils.js"></script>
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/dist/vis-network.min.css" integrity="sha512-WgxfT5LWjfszlPHXRmBWHkV2eceiWTOBvrKCNbdgDYTHrT2AeLCGbF4sZlZw3UMN3WtL0tGUoIAKsu8mllg/XA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/vis-network.min.js" integrity="sha512-LnvoEWDFrqGHlHmDD2101OrLcbsfkrzoSpvtSQtxK3RMnRV0eOkhhBN2dXHKRrUU8p2DGRTk35n4O8nWSVe1mQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+            
+        
+<center>
+<h1></h1>
+</center>
+
+<!-- <link rel="stylesheet" href="../node_modules/vis/dist/vis.min.css" type="text/css" />
+<script type="text/javascript" src="../node_modules/vis/dist/vis.js"> </script>-->
+        <link
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6"
+          crossorigin="anonymous"
+        />
+        <script
+          src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-JEW9xMcG8R+pH31jmWH6WWP0WintQrMb4s7ZOdauHnUtxwoG2vI5DkLtS3qm9Ekf"
+          crossorigin="anonymous"
+        ></script>
+
+
+        <center>
+          <h1></h1>
+        </center>
+        <style type="text/css">
+
+             #mynetwork {
+                 width: 100%;
+                 height: 800px;
+                 background-color: #222222;
+                 border: 1px solid lightgray;
+                 position: relative;
+                 float: left;
+             }
+
+             
+
+             
+
+             
+        </style>
+    </head>
+
+
+    <body>
+        <div class="card" style="width: 100%">
+            
+            
+            <div id="mynetwork" class="card-body"></div>
+        </div>
+
+        
+        
+
+        <script type="text/javascript">
+
+              // initialize global variables.
+              var edges;
+              var nodes;
+              var allNodes;
+              var allEdges;
+              var nodeColors;
+              var originalNodes;
+              var network;
+              var container;
+              var options, data;
+              var filter = {
+                  item : '',
+                  property : '',
+                  value : []
+              };
+
+              
+
+              
+
+              // This method is responsible for drawing the graph, returns the drawn network
+              function drawGraph() {
+                  var container = document.getElementById('mynetwork');
+
+                  
+
+                  // parsing and collecting nodes and edges from the python
+                  nodes = new vis.DataSet([{"color": "#97c2fc", "font": {"color": "white"}, "id": "server001", "label": "server001", "shape": "dot", "size": 20}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "DellServer", "label": "DellServer", "shape": "dot", "size": 20}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "server002", "label": "server002", "shape": "dot", "size": 20}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "server003", "label": "server003", "shape": "dot", "size": 20}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "server004", "label": "server004", "shape": "dot", "size": 20}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "app001", "label": "app001", "shape": "dot", "size": 20}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "DellApplication", "label": "DellApplication", "shape": "dot", "size": 20}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "app002", "label": "app002", "shape": "dot", "size": 20}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "app003", "label": "app003", "shape": "dot", "size": 20}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "app004", "label": "app004", "shape": "dot", "size": 20}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "app005", "label": "app005", "shape": "dot", "size": 20}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "owner001", "label": "owner001", "shape": "dot", "size": 20}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "Owner", "label": "Owner", "shape": "dot", "size": 20}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "owner002", "label": "owner002", "shape": "dot", "size": 20}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "owner003", "label": "owner003", "shape": "dot", "size": 20}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "owner004", "label": "owner004", "shape": "dot", "size": 20}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "db001", "label": "db001", "shape": "dot", "size": 20}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "DellDatabase", "label": "DellDatabase", "shape": "dot", "size": 20}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "db002", "label": "db002", "shape": "dot", "size": 20}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "db003", "label": "db003", "shape": "dot", "size": 20}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "db004", "label": "db004", "shape": "dot", "size": 20}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "db005", "label": "db005", "shape": "dot", "size": 20}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "network001", "label": "network001", "shape": "dot", "size": 20}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "DellNetwork", "label": "DellNetwork", "shape": "dot", "size": 20}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "network002", "label": "network002", "shape": "dot", "size": 20}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "network003", "label": "network003", "shape": "dot", "size": 20}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "SRV-001", "label": "SRV-001", "shape": "dot", "size": 20}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "SRV-002", "label": "SRV-002", "shape": "dot", "size": 20}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "SRV-003", "label": "SRV-003", "shape": "dot", "size": 20}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "SRV-004", "label": "SRV-004", "shape": "dot", "size": 20}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "Dell PowerEdge R740", "label": "Dell PowerEdge R740", "shape": "dot", "size": 20}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "Dell PowerEdge R640", "label": "Dell PowerEdge R640", "shape": "dot", "size": 20}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "Dell PowerEdge R7525", "label": "Dell PowerEdge R7525", "shape": "dot", "size": 20}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "Dell PowerEdge C6520", "label": "Dell PowerEdge C6520", "shape": "dot", "size": 20}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "active", "label": "active", "shape": "dot", "size": 20}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "maintenance", "label": "maintenance", "shape": "dot", "size": 20}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "Enterprise Resource Planning", "label": "Enterprise Resource Planning", "shape": "dot", "size": 20}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "Customer Relationship Management", "label": "Customer Relationship Management", "shape": "dot", "size": 20}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "Inventory Management System", "label": "Inventory Management System", "shape": "dot", "size": 20}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "Human Resources Portal", "label": "Human Resources Portal", "shape": "dot", "size": 20}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "Financial Reporting System", "label": "Financial Reporting System", "shape": "dot", "size": 20}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "12.5", "label": "12.5", "shape": "dot", "size": 20}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "8.2", "label": "8.2", "shape": "dot", "size": 20}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "3.1", "label": "3.1", "shape": "dot", "size": 20}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "5.0", "label": "5.0", "shape": "dot", "size": 20}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "2.8", "label": "2.8", "shape": "dot", "size": 20}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "John Smith", "label": "John Smith", "shape": "dot", "size": 20}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "Sarah Johnson", "label": "Sarah Johnson", "shape": "dot", "size": 20}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "Michael Brown", "label": "Michael Brown", "shape": "dot", "size": 20}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "Emily Davis", "label": "Emily Davis", "shape": "dot", "size": 20}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "IT Operations", "label": "IT Operations", "shape": "dot", "size": 20}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "Finance", "label": "Finance", "shape": "dot", "size": 20}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "Human Resources", "label": "Human Resources", "shape": "dot", "size": 20}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "Sales", "label": "Sales", "shape": "dot", "size": 20}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "ERP_Database", "label": "ERP_Database", "shape": "dot", "size": 20}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "CRM_Database", "label": "CRM_Database", "shape": "dot", "size": 20}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "Inventory_DB", "label": "Inventory_DB", "shape": "dot", "size": 20}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "HR_Database", "label": "HR_Database", "shape": "dot", "size": 20}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "Finance_DB", "label": "Finance_DB", "shape": "dot", "size": 20}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "Oracle", "label": "Oracle", "shape": "dot", "size": 20}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "MySQL", "label": "MySQL", "shape": "dot", "size": 20}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "PostgreSQL", "label": "PostgreSQL", "shape": "dot", "size": 20}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "SQL Server", "label": "SQL Server", "shape": "dot", "size": 20}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "Production Network", "label": "Production Network", "shape": "dot", "size": 20}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "Development Network", "label": "Development Network", "shape": "dot", "size": 20}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "Backup Network", "label": "Backup Network", "shape": "dot", "size": 20}, {"color": "#97c2fc", "font": {"color": "white"}, "id": "24", "label": "24", "shape": "dot", "size": 20}]);
+                  edges = new vis.DataSet([{"arrows": "to", "color": "gray", "from": "server001", "title": "type", "to": "DellServer", "width": 1}, {"arrows": "to", "color": "gray", "from": "server001", "title": "serverId", "to": "SRV-001", "width": 1}, {"arrows": "to", "color": "gray", "from": "server001", "title": "serverModel", "to": "Dell PowerEdge R740", "width": 1}, {"arrows": "to", "color": "gray", "from": "server001", "title": "status", "to": "active", "width": 1}, {"arrows": "to", "color": "gray", "from": "server001", "title": "connectedTo", "to": "network001", "width": 1}, {"arrows": "to", "color": "gray", "from": "server002", "title": "type", "to": "DellServer", "width": 1}, {"arrows": "to", "color": "gray", "from": "server002", "title": "serverId", "to": "SRV-002", "width": 1}, {"arrows": "to", "color": "gray", "from": "server002", "title": "serverModel", "to": "Dell PowerEdge R640", "width": 1}, {"arrows": "to", "color": "gray", "from": "server002", "title": "status", "to": "active", "width": 1}, {"arrows": "to", "color": "gray", "from": "server002", "title": "connectedTo", "to": "network001", "width": 1}, {"arrows": "to", "color": "gray", "from": "server003", "title": "type", "to": "DellServer", "width": 1}, {"arrows": "to", "color": "gray", "from": "server003", "title": "serverId", "to": "SRV-003", "width": 1}, {"arrows": "to", "color": "gray", "from": "server003", "title": "serverModel", "to": "Dell PowerEdge R7525", "width": 1}, {"arrows": "to", "color": "gray", "from": "server003", "title": "status", "to": "maintenance", "width": 1}, {"arrows": "to", "color": "gray", "from": "server003", "title": "connectedTo", "to": "network002", "width": 1}, {"arrows": "to", "color": "gray", "from": "server004", "title": "type", "to": "DellServer", "width": 1}, {"arrows": "to", "color": "gray", "from": "server004", "title": "serverId", "to": "SRV-004", "width": 1}, {"arrows": "to", "color": "gray", "from": "server004", "title": "serverModel", "to": "Dell PowerEdge C6520", "width": 1}, {"arrows": "to", "color": "gray", "from": "server004", "title": "status", "to": "active", "width": 1}, {"arrows": "to", "color": "gray", "from": "server004", "title": "connectedTo", "to": "network003", "width": 1}, {"arrows": "to", "color": "gray", "from": "app001", "title": "type", "to": "DellApplication", "width": 1}, {"arrows": "to", "color": "gray", "from": "app001", "title": "status", "to": "active", "width": 1}, {"arrows": "to", "color": "gray", "from": "app001", "title": "applicationName", "to": "Enterprise Resource Planning", "width": 1}, {"arrows": "to", "color": "gray", "from": "app001", "title": "applicationVersion", "to": "12.5", "width": 1}, {"arrows": "to", "color": "gray", "from": "app001", "title": "runsOn", "to": "server001", "width": 1}, {"arrows": "to", "color": "gray", "from": "app001", "title": "uses", "to": "db001", "width": 1}, {"arrows": "to", "color": "gray", "from": "app002", "title": "type", "to": "DellApplication", "width": 1}, {"arrows": "to", "color": "gray", "from": "app002", "title": "status", "to": "active", "width": 1}, {"arrows": "to", "color": "gray", "from": "app002", "title": "applicationName", "to": "Customer Relationship Management", "width": 1}, {"arrows": "to", "color": "gray", "from": "app002", "title": "applicationVersion", "to": "8.2", "width": 1}, {"arrows": "to", "color": "gray", "from": "app002", "title": "runsOn", "to": "server002", "width": 1}, {"arrows": "to", "color": "gray", "from": "app002", "title": "uses", "to": "db002", "width": 1}, {"arrows": "to", "color": "gray", "from": "app003", "title": "type", "to": "DellApplication", "width": 1}, {"arrows": "to", "color": "gray", "from": "app003", "title": "status", "to": "active", "width": 1}, {"arrows": "to", "color": "gray", "from": "app003", "title": "applicationName", "to": "Inventory Management System", "width": 1}, {"arrows": "to", "color": "gray", "from": "app003", "title": "applicationVersion", "to": "3.1", "width": 1}, {"arrows": "to", "color": "gray", "from": "app003", "title": "runsOn", "to": "server001", "width": 1}, {"arrows": "to", "color": "gray", "from": "app003", "title": "uses", "to": "db003", "width": 1}, {"arrows": "to", "color": "gray", "from": "app004", "title": "type", "to": "DellApplication", "width": 1}, {"arrows": "to", "color": "gray", "from": "app004", "title": "status", "to": "active", "width": 1}, {"arrows": "to", "color": "gray", "from": "app004", "title": "applicationName", "to": "Human Resources Portal", "width": 1}, {"arrows": "to", "color": "gray", "from": "app004", "title": "applicationVersion", "to": "5.0", "width": 1}, {"arrows": "to", "color": "gray", "from": "app004", "title": "runsOn", "to": "server003", "width": 1}, {"arrows": "to", "color": "gray", "from": "app004", "title": "uses", "to": "db004", "width": 1}, {"arrows": "to", "color": "gray", "from": "app005", "title": "type", "to": "DellApplication", "width": 1}, {"arrows": "to", "color": "gray", "from": "app005", "title": "status", "to": "active", "width": 1}, {"arrows": "to", "color": "gray", "from": "app005", "title": "applicationName", "to": "Financial Reporting System", "width": 1}, {"arrows": "to", "color": "gray", "from": "app005", "title": "applicationVersion", "to": "2.8", "width": 1}, {"arrows": "to", "color": "gray", "from": "app005", "title": "runsOn", "to": "server002", "width": 1}, {"arrows": "to", "color": "gray", "from": "app005", "title": "uses", "to": "db005", "width": 1}, {"arrows": "to", "color": "gray", "from": "owner001", "title": "type", "to": "Owner", "width": 1}, {"arrows": "to", "color": "gray", "from": "owner001", "title": "ownerName", "to": "John Smith", "width": 1}, {"arrows": "to", "color": "gray", "from": "owner001", "title": "ownerDepartment", "to": "IT Operations", "width": 1}, {"arrows": "to", "color": "gray", "from": "owner001", "title": "owns", "to": "app001", "width": 1}, {"arrows": "to", "color": "gray", "from": "owner001", "title": "owns", "to": "app003", "width": 1}, {"arrows": "to", "color": "gray", "from": "owner002", "title": "type", "to": "Owner", "width": 1}, {"arrows": "to", "color": "gray", "from": "owner002", "title": "ownerName", "to": "Sarah Johnson", "width": 1}, {"arrows": "to", "color": "gray", "from": "owner002", "title": "ownerDepartment", "to": "Finance", "width": 1}, {"arrows": "to", "color": "gray", "from": "owner002", "title": "owns", "to": "app005", "width": 1}, {"arrows": "to", "color": "gray", "from": "owner003", "title": "type", "to": "Owner", "width": 1}, {"arrows": "to", "color": "gray", "from": "owner003", "title": "ownerName", "to": "Michael Brown", "width": 1}, {"arrows": "to", "color": "gray", "from": "owner003", "title": "ownerDepartment", "to": "Human Resources", "width": 1}, {"arrows": "to", "color": "gray", "from": "owner003", "title": "owns", "to": "app004", "width": 1}, {"arrows": "to", "color": "gray", "from": "owner004", "title": "type", "to": "Owner", "width": 1}, {"arrows": "to", "color": "gray", "from": "owner004", "title": "ownerName", "to": "Emily Davis", "width": 1}, {"arrows": "to", "color": "gray", "from": "owner004", "title": "ownerDepartment", "to": "Sales", "width": 1}, {"arrows": "to", "color": "gray", "from": "owner004", "title": "owns", "to": "app002", "width": 1}, {"arrows": "to", "color": "gray", "from": "db001", "title": "type", "to": "DellDatabase", "width": 1}, {"arrows": "to", "color": "gray", "from": "db001", "title": "status", "to": "active", "width": 1}, {"arrows": "to", "color": "gray", "from": "db001", "title": "databaseName", "to": "ERP_Database", "width": 1}, {"arrows": "to", "color": "gray", "from": "db001", "title": "databaseType", "to": "Oracle", "width": 1}, {"arrows": "to", "color": "gray", "from": "db001", "title": "hostedOn", "to": "server001", "width": 1}, {"arrows": "to", "color": "gray", "from": "db002", "title": "type", "to": "DellDatabase", "width": 1}, {"arrows": "to", "color": "gray", "from": "db002", "title": "status", "to": "active", "width": 1}, {"arrows": "to", "color": "gray", "from": "db002", "title": "databaseName", "to": "CRM_Database", "width": 1}, {"arrows": "to", "color": "gray", "from": "db002", "title": "databaseType", "to": "MySQL", "width": 1}, {"arrows": "to", "color": "gray", "from": "db002", "title": "hostedOn", "to": "server002", "width": 1}, {"arrows": "to", "color": "gray", "from": "db003", "title": "type", "to": "DellDatabase", "width": 1}, {"arrows": "to", "color": "gray", "from": "db003", "title": "status", "to": "active", "width": 1}, {"arrows": "to", "color": "gray", "from": "db003", "title": "databaseName", "to": "Inventory_DB", "width": 1}, {"arrows": "to", "color": "gray", "from": "db003", "title": "databaseType", "to": "PostgreSQL", "width": 1}, {"arrows": "to", "color": "gray", "from": "db003", "title": "hostedOn", "to": "server001", "width": 1}, {"arrows": "to", "color": "gray", "from": "db004", "title": "type", "to": "DellDatabase", "width": 1}, {"arrows": "to", "color": "gray", "from": "db004", "title": "status", "to": "active", "width": 1}, {"arrows": "to", "color": "gray", "from": "db004", "title": "databaseName", "to": "HR_Database", "width": 1}, {"arrows": "to", "color": "gray", "from": "db004", "title": "databaseType", "to": "SQL Server", "width": 1}, {"arrows": "to", "color": "gray", "from": "db004", "title": "hostedOn", "to": "server003", "width": 1}, {"arrows": "to", "color": "gray", "from": "db005", "title": "type", "to": "DellDatabase", "width": 1}, {"arrows": "to", "color": "gray", "from": "db005", "title": "status", "to": "active", "width": 1}, {"arrows": "to", "color": "gray", "from": "db005", "title": "databaseName", "to": "Finance_DB", "width": 1}, {"arrows": "to", "color": "gray", "from": "db005", "title": "databaseType", "to": "Oracle", "width": 1}, {"arrows": "to", "color": "gray", "from": "db005", "title": "hostedOn", "to": "server002", "width": 1}, {"arrows": "to", "color": "gray", "from": "network001", "title": "type", "to": "DellNetwork", "width": 1}, {"arrows": "to", "color": "gray", "from": "network001", "title": "status", "to": "active", "width": 1}, {"arrows": "to", "color": "gray", "from": "network001", "title": "networkName", "to": "Production Network", "width": 1}, {"arrows": "to", "color": "gray", "from": "network001", "title": "networkSubnet", "to": "24", "width": 1}, {"arrows": "to", "color": "gray", "from": "network002", "title": "type", "to": "DellNetwork", "width": 1}, {"arrows": "to", "color": "gray", "from": "network002", "title": "status", "to": "active", "width": 1}, {"arrows": "to", "color": "gray", "from": "network002", "title": "networkName", "to": "Development Network", "width": 1}, {"arrows": "to", "color": "gray", "from": "network002", "title": "networkSubnet", "to": "24", "width": 1}, {"arrows": "to", "color": "gray", "from": "network003", "title": "type", "to": "DellNetwork", "width": 1}, {"arrows": "to", "color": "gray", "from": "network003", "title": "status", "to": "active", "width": 1}, {"arrows": "to", "color": "gray", "from": "network003", "title": "networkName", "to": "Backup Network", "width": 1}, {"arrows": "to", "color": "gray", "from": "network003", "title": "networkSubnet", "to": "24", "width": 1}]);
+
+                  nodeColors = {};
+                  allNodes = nodes.get({ returnType: "Object" });
+                  for (nodeId in allNodes) {
+                    nodeColors[nodeId] = allNodes[nodeId].color;
+                  }
+                  allEdges = edges.get({ returnType: "Object" });
+                  // adding nodes and edges to the graph
+                  data = {nodes: nodes, edges: edges};
+
+                  var options = {"physics": {"enabled": true, "barnesHut": {"gravitationalConstant": -2000, "centralGravity": 0.3, "springLength": 95, "springConstant": 0.04}}};
+
+                  
+
+
+                  
+
+                  network = new vis.Network(container, data, options);
+
+                  
+
+                  
+
+                  
+
+
+                  
+
+                  return network;
+
+              }
+              drawGraph();
+        </script>
+    </body>
+</html>

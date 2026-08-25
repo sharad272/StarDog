@@ -1,0 +1,128 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dell: <http://example.org/dell-assets#> .
+
+# Ontology declaration
+dell:DellAssetsOntology a owl:Ontology ;
+    rdfs:label "Dell IT Asset Management Ontology" ;
+    rdfs:comment "Ontology for managing Dell IT infrastructure assets and their relationships" .
+
+# Classes (Entities)
+dell:DellServer a owl:Class ;
+    rdfs:label "Dell Server" ;
+    rdfs:comment "A Dell server in the IT infrastructure" .
+
+dell:DellApplication a owl:Class ;
+    rdfs:label "Dell Application" ;
+    rdfs:comment "An application running in the Dell infrastructure" .
+
+dell:Owner a owl:Class ;
+    rdfs:label "Owner" ;
+    rdfs:comment "Person or department that owns IT assets" .
+
+dell:DellDatabase a owl:Class ;
+    rdfs:label "Dell Database" ;
+    rdfs:comment "A database in the Dell infrastructure" .
+
+dell:DellNetwork a owl:Class ;
+    rdfs:label "Dell Network" ;
+    rdfs:comment "Network infrastructure component" .
+
+# Object Properties (Relationships)
+dell:owns a owl:ObjectProperty ;
+    rdfs:label "owns" ;
+    rdfs:comment "An owner owns an application" ;
+    rdfs:domain dell:Owner ;
+    rdfs:range dell:DellApplication .
+
+dell:runsOn a owl:ObjectProperty ;
+    rdfs:label "runs on" ;
+    rdfs:comment "An application runs on a server" ;
+    rdfs:domain dell:DellApplication ;
+    rdfs:range dell:DellServer .
+
+dell:uses a owl:ObjectProperty ;
+    rdfs:label "uses" ;
+    rdfs:comment "An application uses a database" ;
+    rdfs:domain dell:DellApplication ;
+    rdfs:range dell:DellDatabase .
+
+dell:connectedTo a owl:ObjectProperty ;
+    rdfs:label "connected to" ;
+    rdfs:comment "A server is connected to a network" ;
+    rdfs:domain dell:DellServer ;
+    rdfs:range dell:DellNetwork .
+
+dell:hostedOn a owl:ObjectProperty ;
+    rdfs:label "hosted on" ;
+    rdfs:comment "A database is hosted on a server" ;
+    rdfs:domain dell:DellDatabase ;
+    rdfs:range dell:DellServer .
+
+# Data Properties (Attributes)
+dell:serverId a owl:DatatypeProperty ;
+    rdfs:label "server ID" ;
+    rdfs:comment "Unique identifier for the server" ;
+    rdfs:domain dell:DellServer ;
+    rdfs:range xsd:string .
+
+dell:serverModel a owl:DatatypeProperty ;
+    rdfs:label "server model" ;
+    rdfs:comment "Model of the Dell server" ;
+    rdfs:domain dell:DellServer ;
+    rdfs:range xsd:string .
+
+dell:applicationName a owl:DatatypeProperty ;
+    rdfs:label "application name" ;
+    rdfs:comment "Name of the application" ;
+    rdfs:domain dell:DellApplication ;
+    rdfs:range xsd:string .
+
+dell:applicationVersion a owl:DatatypeProperty ;
+    rdfs:label "application version" ;
+    rdfs:comment "Version of the application" ;
+    rdfs:domain dell:DellApplication ;
+    rdfs:range xsd:string .
+
+dell:ownerName a owl:DatatypeProperty ;
+    rdfs:label "owner name" ;
+    rdfs:comment "Name of the owner" ;
+    rdfs:domain dell:Owner ;
+    rdfs:range xsd:string .
+
+dell:ownerDepartment a owl:DatatypeProperty ;
+    rdfs:label "owner department" ;
+    rdfs:comment "Department of the owner" ;
+    rdfs:domain dell:Owner ;
+    rdfs:range xsd:string .
+
+dell:databaseName a owl:DatatypeProperty ;
+    rdfs:label "database name" ;
+    rdfs:comment "Name of the database" ;
+    rdfs:domain dell:DellDatabase ;
+    rdfs:range xsd:string .
+
+dell:databaseType a owl:DatatypeProperty ;
+    rdfs:label "database type" ;
+    rdfs:comment "Type of the database (e.g., MySQL, PostgreSQL)" ;
+    rdfs:domain dell:DellDatabase ;
+    rdfs:range xsd:string .
+
+dell:networkName a owl:DatatypeProperty ;
+    rdfs:label "network name" ;
+    rdfs:comment "Name of the network" ;
+    rdfs:domain dell:DellNetwork ;
+    rdfs:range xsd:string .
+
+dell:networkSubnet a owl:DatatypeProperty ;
+    rdfs:label "network subnet" ;
+    rdfs:comment "Subnet of the network" ;
+    rdfs:domain dell:DellNetwork ;
+    rdfs:range xsd:string .
+
+dell:status a owl:DatatypeProperty ;
+    rdfs:label "status" ;
+    rdfs:comment "Status of the asset (active, inactive, maintenance)" ;
+    rdfs:range xsd:string .

@@ -1,0 +1,22 @@
+class,class_label,property,property_label,property_type,domain,range
+http://example.org/dell-assets#DellServer,Dell Server,,,class,,
+http://example.org/dell-assets#DellApplication,Dell Application,,,class,,
+http://example.org/dell-assets#Owner,Owner,,,class,,
+http://example.org/dell-assets#DellDatabase,Dell Database,,,class,,
+http://example.org/dell-assets#DellNetwork,Dell Network,,,class,,
+,,http://example.org/dell-assets#serverId,server ID,http://www.w3.org/2002/07/owl#DatatypeProperty,DellServer,string
+,,http://example.org/dell-assets#serverModel,server model,http://www.w3.org/2002/07/owl#DatatypeProperty,DellServer,string
+,,http://example.org/dell-assets#status,status,http://www.w3.org/2002/07/owl#DatatypeProperty,,string
+,,http://example.org/dell-assets#applicationName,application name,http://www.w3.org/2002/07/owl#DatatypeProperty,DellApplication,string
+,,http://example.org/dell-assets#applicationVersion,application version,http://www.w3.org/2002/07/owl#DatatypeProperty,DellApplication,string
+,,http://example.org/dell-assets#ownerName,owner name,http://www.w3.org/2002/07/owl#DatatypeProperty,Owner,string
+,,http://example.org/dell-assets#ownerDepartment,owner department,http://www.w3.org/2002/07/owl#DatatypeProperty,Owner,string
+,,http://example.org/dell-assets#databaseName,database name,http://www.w3.org/2002/07/owl#DatatypeProperty,DellDatabase,string
+,,http://example.org/dell-assets#databaseType,database type,http://www.w3.org/2002/07/owl#DatatypeProperty,DellDatabase,string
+,,http://example.org/dell-assets#networkName,network name,http://www.w3.org/2002/07/owl#DatatypeProperty,DellNetwork,string
+,,http://example.org/dell-assets#networkSubnet,network subnet,http://www.w3.org/2002/07/owl#DatatypeProperty,DellNetwork,string
+,,http://example.org/dell-assets#owns,owns,http://www.w3.org/2002/07/owl#ObjectProperty,Owner,DellApplication
+,,http://example.org/dell-assets#runsOn,runs on,http://www.w3.org/2002/07/owl#ObjectProperty,DellApplication,DellServer
+,,http://example.org/dell-assets#uses,uses,http://www.w3.org/2002/07/owl#ObjectProperty,DellApplication,DellDatabase
+,,http://example.org/dell-assets#connectedTo,connected to,http://www.w3.org/2002/07/owl#ObjectProperty,DellServer,DellNetwork
+,,http://example.org/dell-assets#hostedOn,hosted on,http://www.w3.org/2002/07/owl#ObjectProperty,DellDatabase,DellServer

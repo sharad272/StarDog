@@ -1,0 +1,25 @@
+source,target,relationship,source_id,target_id
+SRV-001,Production Network,connected_to,SRV-001,Production Network
+SRV-002,Production Network,connected_to,SRV-002,Production Network
+SRV-003,Development Network,connected_to,SRV-003,Development Network
+SRV-004,Backup Network,connected_to,SRV-004,Backup Network
+ERP_Database,SRV-001,hosted_on,ERP_Database,SRV-001
+CRM_Database,SRV-002,hosted_on,CRM_Database,SRV-002
+Inventory_DB,SRV-001,hosted_on,Inventory_DB,SRV-001
+HR_Database,SRV-003,hosted_on,HR_Database,SRV-003
+Finance_DB,SRV-002,hosted_on,Finance_DB,SRV-002
+Enterprise Resource Planning,SRV-001,runs_on,Enterprise Resource Planning,SRV-001
+Customer Relationship Management,SRV-002,runs_on,Customer Relationship Management,SRV-002
+Inventory Management System,SRV-001,runs_on,Inventory Management System,SRV-001
+Human Resources Portal,SRV-003,runs_on,Human Resources Portal,SRV-003
+Financial Reporting System,SRV-002,runs_on,Financial Reporting System,SRV-002
+John Smith,Enterprise Resource Planning,owns,John Smith,Enterprise Resource Planning
+Emily Davis,Customer Relationship Management,owns,Emily Davis,Customer Relationship Management
+John Smith,Inventory Management System,owns,John Smith,Inventory Management System
+Michael Brown,Human Resources Portal,owns,Michael Brown,Human Resources Portal
+Sarah Johnson,Financial Reporting System,owns,Sarah Johnson,Financial Reporting System
+Enterprise Resource Planning,ERP_Database,uses,Enterprise Resource Planning,ERP_Database
+Customer Relationship Management,CRM_Database,uses,Customer Relationship Management,CRM_Database
+Inventory Management System,Inventory_DB,uses,Inventory Management System,Inventory_DB
+Human Resources Portal,HR_Database,uses,Human Resources Portal,HR_Database
+Financial Reporting System,Finance_DB,uses,Financial Reporting System,Finance_DB
